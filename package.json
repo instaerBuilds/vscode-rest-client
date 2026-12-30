@@ -444,7 +444,8 @@
 		"watch": "webpack --mode development --watch",
 		"package": "node webview/build.cjs && webpack --mode production --devtool hidden-source-map",
 		"build:webview": "node webview/build.cjs",
-		"test": "node --test test/*.test.cjs"
+		"test": "node --test test/*.test.cjs",
+		"test:integration": "node test/integration/run.cjs"
 	},
 	"dependencies": {
 		"@supercharge/promise-pool": "3.1.0",
@@ -495,6 +496,7 @@
 		"yargs-parser": "21.1.1"
 	},
 	"devDependencies": {
+		"@vscode/test-electron": "2.5.2",
 		"webpack": "5.89.0",
 		"webpack-cli": "5.1.4"
 	}

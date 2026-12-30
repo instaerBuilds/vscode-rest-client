@@ -27,10 +27,18 @@ Lightweight REST API Client for VS Code.
 npm ci
 npm run build
 npm test
+# Linux (requires xvfb):
+xvfb-run -a npm run test:integration
 npm exec --yes --package=@vscode/vsce@3.6.2 -- vsce package --no-dependencies
 ```
 
 GitHub Actions builds, tests and packages the extension on pull requests and pushes to `main`.
+The Linux integration suite uses Microsoft's `@vscode/test-electron` to launch a real
+VS Code instance with an isolated settings profile. It verifies extension activation,
+command registration, and real GET/POST/404 requests through the request webview,
+using a loopback HTTP fixture server. Releases are blocked if these checks fail.
+On a desktop with a graphical session, run `npm run test:integration` directly
+after building. Set `VSCODE_TEST_VERSION` to use a different VS Code version.
 To release, update the manifest, lockfile and changelog, then push a matching
 `v<version>` tag, or run **Build and Release** from the Actions tab on `main`
 with **publish** enabled. Alternatively, push an explicitly named commit
