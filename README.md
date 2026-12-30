@@ -20,3 +20,18 @@ Lightweight REST API Client for VS Code.
 ## License
 
 [MIT](LICENSE)
+
+## Build and release
+
+```sh
+npm ci
+npm run build
+npm test
+npm exec --yes --package=@vscode/vsce@3.6.2 -- vsce package --no-dependencies
+```
+
+GitHub Actions builds, tests and packages the extension on pull requests and pushes to `main`.
+To release, update the manifest, lockfile and changelog, then push a matching
+`v<version>` tag, or run **Build and Release** from the Actions tab on `main`
+with **publish** enabled. The workflow publishes the VSIX only after the build
+and tests succeed.

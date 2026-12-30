@@ -3,7 +3,7 @@
 	"displayName": "VSCode REST Client",
 	"publisher": "instaer",
 	"description": "Lightweight Rest API Client for VS Code",
-	"version": "2.16.3",
+	"version": "0.1.1",
 	"license": "MIT",
 	"author": {
 		"name": "instaerBuilds",
@@ -443,7 +443,8 @@
 		"build": "node webview/build.cjs && webpack --mode production",
 		"watch": "webpack --mode development --watch",
 		"package": "node webview/build.cjs && webpack --mode production --devtool hidden-source-map",
-		"build:webview": "node webview/build.cjs"
+		"build:webview": "node webview/build.cjs",
+		"test": "node --test test/*.test.cjs"
 	},
 	"dependencies": {
 		"@supercharge/promise-pool": "3.1.0",
@@ -487,10 +488,10 @@
 		"unicode-properties": "1.3.1",
 		"uuid": "8.3.2",
 		"wordwrap": "1.0.0",
-		"xss": "1.0.11",
 		"xml-formatter": "3.6.0",
 		"xml-formatter-v2": "npm:xml-formatter@2.6.1",
 		"xml-parser-xo": "3.2.0",
+		"xss": "1.0.11",
 		"yargs-parser": "21.1.1"
 	},
 	"devDependencies": {

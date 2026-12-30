@@ -1,0 +1,11 @@
+.github/**
+test/**
+src/**
+vendor/**
+webview/**
+node_modules/**
+webpack.config.js
+package-lock.json
+.gitignore
+*.vsix
+dist/*.map
