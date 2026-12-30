@@ -66,6 +66,7 @@ async function run() {
     });
     try {
       await waitFor('request webview', () => hasWebviewTab('vrc.request-view'));
+      console.log('Request panel tabs:', vscode.window.tabGroups.all.flatMap(group => group.tabs.map(tab => tab.label)));
       const result = await waitFor('persisted response: ' + fixture.id, async () => {
         const records = await readJsonWhenReady(path.join(storage, 'restClientResponses.json'));
         return records?.find(record => record._id === fixture.id);
@@ -84,6 +85,11 @@ async function run() {
         body: fixture.body || null,
       });
       console.log('PASS: ' + fixture.method + ' ' + fixture.id + ' returned HTTP ' + fixture.status + ' with correct headers/body');
+    } catch (error) {
+      console.error('Fixture profile storage:', await fs.readdir(storage));
+      console.error('Activity:', await readJsonWhenReady(path.join(storage, 'restClientActivity.json')));
+      console.error('Responses:', await readJsonWhenReady(path.join(storage, 'restClientResponses.json')));
+      throw error;
     } finally {
       await vscode.commands.executeCommand(commandPrefix + 'close-request-view', fixture.id);
     }

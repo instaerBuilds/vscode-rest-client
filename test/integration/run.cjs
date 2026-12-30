@@ -4,6 +4,8 @@ const http = require('node:http');
 const os = require('node:os');
 const path = require('node:path');
 const { once } = require('node:events');
+const net = require('node:net');
+const { captureWebviews } = require('./diagnostics.cjs');
 const { runTests } = require('@vscode/test-electron');
 const { RequestModel } = require('../../src/models/request-model');
 
@@ -30,6 +32,7 @@ async function main() {
         body: raw ? JSON.parse(raw) : null,
       };
       seen.push(request);
+      console.log('Fixture server received', request.method, request.path, request.header);
       res.writeHead(req.url === '/missing' ? 404 : req.method === 'POST' ? 201 : 200, {
         'content-type': 'application/json',
         'x-integration-response': 'ok',
@@ -41,6 +44,7 @@ async function main() {
     }
   });
 
+  let stopDiagnostics;
   try {
     await Promise.all([home, workspace, storage].map(dir => fs.mkdir(dir, { recursive: true })));
     server.listen(0, '127.0.0.1');
@@ -73,6 +77,13 @@ async function main() {
       'http.proxy': '',
     }));
 
+    const probe = net.createServer();
+    probe.listen(0, '127.0.0.1');
+    await once(probe, 'listening');
+    const debugPort = probe.address().port;
+    await new Promise(resolve => probe.close(resolve));
+    stopDiagnostics = captureWebviews(debugPort);
+
     await runTests({
       version: process.env.VSCODE_TEST_VERSION || '1.96.4',
       extensionDevelopmentPath,
@@ -81,6 +92,9 @@ async function main() {
         workspace,
         '--disable-extensions',
         '--disable-gpu',
+        '--enable-logging=stderr',
+        '--remote-debugging-address=127.0.0.1',
+        '--remote-debugging-port=' + debugPort,
         '--user-data-dir=' + profile,
         '--extensions-dir=' + path.join(root, 'extensions'),
       ],
@@ -102,6 +116,8 @@ async function main() {
     }
     console.log('All fixture HTTP requests reached the local server.');
   } finally {
+    stopDiagnostics?.();
+    console.log('Fixture requests seen:', JSON.stringify(seen));
     if (server.listening) {
       server.closeAllConnections();
       await new Promise(resolve => server.close(resolve));
