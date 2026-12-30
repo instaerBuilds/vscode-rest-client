@@ -33,5 +33,7 @@ npm exec --yes --package=@vscode/vsce@3.6.2 -- vsce package --no-dependencies
 GitHub Actions builds, tests and packages the extension on pull requests and pushes to `main`.
 To release, update the manifest, lockfile and changelog, then push a matching
 `v<version>` tag, or run **Build and Release** from the Actions tab on `main`
-with **publish** enabled. The workflow publishes the VSIX only after the build
+with **publish** enabled. Alternatively, push an explicitly named commit
+`Release v<version>` to `main` (the version must match the manifest).
+The workflow publishes the VSIX only after the build
 and tests succeed.
