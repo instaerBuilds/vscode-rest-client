@@ -3659,6 +3659,10 @@ let A = (0, domUtils.querySelector)('.result-url-section');
 var S = (0, domUtils.querySelector)('#result-cookies .cookie-content');
 var I = (0, domUtils.querySelector)('#result-tests');
 var T = (0, domUtils.querySelector)(y.SendButton);
+// Sending or generating code needs the pre-request editor and dropdown data,
+// which arrive asynchronously in response to ViewLoaded.
+let preRequestReady = false;
+T.disabled = true;
 var M = (0, domUtils.querySelector)(y.FullScreenContainer);
 var N = (0, domUtils.querySelector)(y.ReqUrl);
 var P = (0, domUtils.querySelector)('._tab-res-headers');
@@ -3713,6 +3717,7 @@ function re() {
   };
 }
 function le(e) {
+  if (!preRequestReady) return;
   if (!e) {
     j.innerHTML = '<span>Processing, Please Wait...</span>';
     (0, constants.setTabCount)(P, 0);
@@ -3945,6 +3950,7 @@ function he(e = true, t = false) {
   });
 }
 function be(e = false) {
+  if (!preRequestReady) return;
   if (!J.hasClass(y.ActiveClass) || !W.hasClass(y.ActiveClass)) {
     return;
   }
@@ -4139,6 +4145,14 @@ $.addEventListener(
     (0, docs.handleMessage)(e);
     (0, requestBody.handleMessage)(e);
     (0, auth.handleMessage)(e);
+    if (t.command === commands.Commands.PreReqDropdown && !preRequestReady) {
+      preRequestReady = true;
+      T.disabled = false;
+      if (T.getAttr(y.DataAutorun) === 'true') {
+        T.setAttr(y.DataAutorun, 'false');
+        T.click();
+      }
+    }
   },
   w,
 );
@@ -4382,9 +4396,6 @@ $.addEventListener(
   fe();
   ve();
   (0, commonUtils.addMacBodyClass)();
-  if (T.getAttr(y.DataAutorun) == 'true') {
-    T.click();
-  }
 })();
 },
 /* 23: main/response-model.js */
