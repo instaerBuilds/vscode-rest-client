@@ -1,0 +1,405 @@
+Object.defineProperty(exports, '__esModule', {
+  value: true
+});
+exports.CODEGEN_LANGUAGE_LIST = exports.DEFAULT_CODEGEN_LANGUAGE = undefined;
+exports.DEFAULT_CODEGEN_LANGUAGE = 'csharp==httpclient';
+exports.CODEGEN_LANGUAGE_LIST = [
+  {
+    key: 'c',
+    title: 'C',
+    extname: '.c',
+    default: 'libcurl',
+    clients: [
+      {
+        key: 'libcurl',
+        title: 'Libcurl',
+        link: 'http://curl.haxx.se/libcurl/',
+        description: 'Simple REST and HTTP API Client for C'
+      }
+    ]
+  },
+  {
+    key: 'clojure',
+    title: 'Clojure',
+    extname: '.clj',
+    default: 'clj_http',
+    clients: [
+      {
+        key: 'clj_http',
+        title: 'clj-http',
+        link: 'https://github.com/dakrone/clj-http',
+        description: 'An idiomatic clojure http client wrapping the apache client.'
+      }
+    ]
+  },
+  {
+    key: 'csharp',
+    title: 'C#',
+    extname: '.cs',
+    default: 'httpclient',
+    clients: [
+      {
+        key: 'restsharp',
+        title: 'RestSharp',
+        link: 'http://restsharp.org/',
+        description: 'Simple REST and HTTP API Client for .NET'
+      },
+      {
+        key: 'httpclient',
+        title: 'HttpClient',
+        link: 'https://docs.microsoft.com/en-us/dotnet/api/system.net.http.httpclient',
+        description: '.NET Standard HTTP Client',
+        tcId: 'cs-httpclient'
+      }
+    ]
+  },
+  {
+    key: 'curl',
+    title: 'cURL',
+    extname: '.sh',
+    default: 'curl',
+    clients: [
+      {
+        key: 'curl',
+        title: 'cURL',
+        link: 'https://curl.se/',
+        description: 'Curl Request.',
+        tcId: 'curl'
+      }
+    ]
+  },
+  {
+    key: 'dart',
+    title: 'Dart',
+    extname: '.dart',
+    default: 'http',
+    clients: [
+      {
+        key: 'http',
+        title: 'Http',
+        link: 'https://api.dart.dev/be/180360/dart-io/HttpClient-class.html',
+        description: 'Dart Request.',
+        tcId: 'dart'
+      }
+    ]
+  },
+  {
+    key: 'go',
+    title: 'Go',
+    extname: '.go',
+    default: 'native',
+    clients: [
+      {
+        key: 'native',
+        title: 'NewRequest',
+        link: 'http://golang.org/pkg/net/http/#NewRequest',
+        description: 'Golang HTTP client request'
+      }
+    ]
+  },
+  {
+    key: 'http',
+    title: 'HTTP',
+    extname: 'txt',
+    default: '1.1',
+    clients: [
+      {
+        key: '1.1',
+        title: 'HTTP/1.1',
+        link: 'https://tools.ietf.org/html/rfc7230',
+        description: 'HTTP/1.1 request string in accordance with RFC 7230'
+      }
+    ]
+  },
+  {
+    key: 'java',
+    title: 'Java',
+    extname: '.java',
+    default: 'unirest',
+    clients: [
+      {
+        key: 'okhttp',
+        title: 'OkHttp',
+        link: 'http://square.github.io/okhttp/',
+        description: 'An HTTP Request Client Library'
+      },
+      {
+        key: 'unirest',
+        title: 'Unirest',
+        link: 'http://unirest.io/java.html',
+        description: 'Lightweight HTTP Request Client Library'
+      },
+      {
+        key: 'asynchttp',
+        title: 'AsyncHttp',
+        link: 'https://github.com/AsyncHttpClient/async-http-client',
+        description: 'Asynchronous Http and WebSocket Client library for Java'
+      },
+      {
+        key: 'nethttp',
+        title: 'java.net.http',
+        link: 'https://openjdk.java.net/groups/net/httpclient/intro.html',
+        description: 'Java Standardized HTTP Client API'
+      }
+    ]
+  },
+  {
+    key: 'javascript',
+    title: 'JavaScript',
+    extname: '.js',
+    default: 'fetch',
+    clients: [
+      {
+        key: 'jquery',
+        title: 'jQuery',
+        link: 'http://api.jquery.com/jquery.ajax/',
+        description: 'Perform an asynchronous HTTP (Ajax) requests with jQuery'
+      },
+      {
+        key: 'fetch',
+        title: 'Fetch',
+        link: 'https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch',
+        description: 'Perform asynchronous HTTP requests with the Fetch API',
+        tcId: 'js-fetch'
+      },
+      {
+        key: 'xhr',
+        title: 'XMLHttpRequest',
+        link: 'https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest',
+        description: 'W3C Standard API that provides scripted client functionality'
+      },
+      {
+        key: 'axios',
+        title: 'Axios',
+        link: 'https://github.com/axios/axios',
+        description: 'Promise based HTTP client for the browser and node.js',
+        tcId: 'js-axios'
+      }
+    ]
+  },
+  {
+    key: 'kotlin',
+    title: 'Kotlin',
+    extname: '.kt',
+    default: 'okhttp',
+    clients: [
+      {
+        key: 'okhttp',
+        title: 'OkHttp',
+        link: 'http://square.github.io/okhttp/',
+        description: 'An HTTP Request Client Library'
+      }
+    ]
+  },
+  {
+    key: 'node',
+    title: 'Node.js',
+    extname: '.js',
+    default: 'native',
+    clients: [
+      {
+        key: 'native',
+        title: 'HTTP',
+        link: 'http://nodejs.org/api/http.html#http_http_request_options_callback',
+        description: 'Node.js native HTTP interface'
+      },
+      {
+        key: 'request',
+        title: 'Request',
+        link: 'https://github.com/request/request',
+        description: 'Simplified HTTP request client'
+      },
+      {
+        key: 'unirest',
+        title: 'Unirest',
+        link: 'http://unirest.io/nodejs.html',
+        description: 'Lightweight HTTP Request Client Library'
+      },
+      {
+        key: 'axios',
+        title: 'Axios',
+        link: 'https://github.com/axios/axios',
+        description: 'Promise based HTTP client for the browser and node.js'
+      },
+      {
+        key: 'fetch',
+        title: 'Fetch',
+        link: 'https://github.com/bitinn/node-fetch',
+        description: 'Simplified HTTP node-fetch client'
+      }
+    ]
+  },
+  {
+    key: 'objc',
+    title: 'Objective-C',
+    extname: '.m',
+    default: 'nsurlsession',
+    clients: [
+      {
+        key: 'nsurlsession',
+        title: 'NSURLSession',
+        link: 'https://developer.apple.com/library/mac/documentation/Foundation/Reference/NSURLSession_class/index.html',
+        description: "Foundation's NSURLSession request"
+      }
+    ]
+  },
+  {
+    key: 'ocaml',
+    title: 'OCaml',
+    extname: '.ml',
+    default: 'cohttp',
+    clients: [
+      {
+        key: 'cohttp',
+        title: 'CoHTTP',
+        link: 'https://github.com/mirage/ocaml-cohttp',
+        description: 'Cohttp is a very lightweight HTTP server using Lwt or Async for OCaml'
+      }
+    ]
+  },
+  {
+    key: 'php',
+    title: 'PHP',
+    extname: '.php',
+    default: 'laraval',
+    clients: [
+      {
+        key: 'curl',
+        title: 'cURL',
+        link: 'http://php.net/manual/en/book.curl.php',
+        description: 'PHP with ext-curl'
+      },
+      {
+        key: 'http1',
+        title: 'HTTP v1',
+        link: 'http://php.net/manual/en/book.http.php',
+        description: 'PHP with pecl/http v1'
+      },
+      {
+        key: 'http2',
+        title: 'HTTP v2',
+        link: 'http://devel-m6w6.rhcloud.com/mdref/http',
+        description: 'PHP with pecl/http v2'
+      },
+      {
+        key: 'laraval',
+        title: 'Laravel Http',
+        link: '',
+        description: 'PHP Laravel',
+        tcId: 'laravel-http'
+      }
+    ]
+  },
+  {
+    key: 'powershell',
+    title: 'Powershell',
+    extname: '.ps1',
+    default: 'restmethod',
+    clients: [
+      {
+        key: 'webrequest',
+        title: 'Invoke-WebRequest',
+        link: 'https://docs.microsoft.com/en-us/powershell/module/Microsoft.PowerShell.Utility/Invoke-WebRequest',
+        description: 'Powershell Invoke-WebRequest client'
+      },
+      {
+        key: 'restmethod',
+        title: 'Invoke-RestMethod',
+        link: 'https://docs.microsoft.com/en-us/powershell/module/Microsoft.PowerShell.Utility/Invoke-RestMethod',
+        description: 'Powershell Invoke-RestMethod client',
+        tcId: 'powershell'
+      }
+    ]
+  },
+  {
+    key: 'python',
+    title: 'Python',
+    extname: '.py',
+    default: 'python3',
+    clients: [
+      {
+        key: 'python3',
+        title: 'http.client',
+        link: 'https://docs.python.org/3/library/http.client.html',
+        description: 'Python3 HTTP Client',
+        tcId: 'python-httpclient'
+      },
+      {
+        key: 'requests',
+        title: 'Requests',
+        link: 'http://docs.python-requests.org/en/latest/api/#requests.request',
+        description: 'Requests HTTP library',
+        tcId: 'python-requests'
+      },
+      {
+        key: 'httpx',
+        title: 'HTTPX',
+        link: 'https://www.python-httpx.org/',
+        description: 'Python HTTPX library',
+        tcId: 'python-httpx'
+      }
+    ]
+  },
+  {
+    key: 'r',
+    title: 'R',
+    extname: '.r',
+    default: 'httr',
+    clients: [
+      {
+        key: 'httr',
+        title: 'httr',
+        link: 'https://cran.r-project.org/web/packages/httr/vignettes/quickstart.html',
+        description: 'httr: Tools for Working with URLs and HTTP'
+      }
+    ]
+  },
+  {
+    key: 'ruby',
+    title: 'Ruby',
+    extname: '.rb',
+    default: 'native',
+    clients: [
+      {
+        key: 'native',
+        title: 'net::http',
+        link: 'http://ruby-doc.org/stdlib-2.2.1/libdoc/net/http/rdoc/Net/HTTP.html',
+        description: 'Ruby HTTP client'
+      }
+    ]
+  },
+  {
+    key: 'shell',
+    title: 'Shell',
+    extname: '.sh',
+    default: 'httpie',
+    clients: [
+      {
+        key: 'httpie',
+        title: 'HTTPie',
+        link: 'http://httpie.org/',
+        description: 'a CLI, cURL-like tool for humans'
+      },
+      {
+        key: 'wget',
+        title: 'Wget',
+        link: 'https://www.gnu.org/software/wget/',
+        description: 'a free software package for retrieving files using HTTP, HTTPS'
+      }
+    ]
+  },
+  {
+    key: 'swift',
+    title: 'Swift',
+    extname: '.swift',
+    default: 'nsurlsession',
+    clients: [
+      {
+        key: 'nsurlsession',
+        title: 'NSURLSession',
+        link: 'https://developer.apple.com/library/mac/documentation/Foundation/Reference/NSURLSession_class/index.html',
+        description: "Foundation's NSURLSession request"
+      }
+    ]
+  }
+];

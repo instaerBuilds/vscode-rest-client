@@ -1,0 +1,17 @@
+quicktype-core
+==============
+
+This directory contains a modified, vendored copy of quicktype-core from the
+quicktype project.
+
+Upstream project: https://github.com/quicktype/quicktype
+Component: quicktype-core
+License: Apache License, Version 2.0
+
+The upstream component remains subject to the Apache License, Version 2.0.
+A copy of that license is included in this directory as LICENSE. Copyright,
+attribution, and other notices applicable to the upstream component remain
+applicable to this vendored copy.
+
+This NOTICE is provided for attribution and informational purposes only. It
+does not modify or add terms to the Apache License, Version 2.0.

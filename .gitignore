@@ -1,0 +1,11 @@
+# Only generated files are ignored; everything else (sources, webview assets, reference archives) is tracked.
+node_modules/
+
+# webpack output of `npm run build`
+/dist/extension.js
+/dist/extension.js.map
+/dist/extension.js.LICENSE.txt
+
+*.log
+.DS_Store
+Thumbs.db

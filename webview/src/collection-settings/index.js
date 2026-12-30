@@ -1,0 +1,12 @@
+require('./tabs.js');
+require('./theme-sync.js');
+require('./auth.js');
+require('./headers.js');
+require('./tests.js');
+require('./env-var-helpers.js');
+require('./pre-request.js');
+require('./docs.js');
+require('./options.js');
+require('./scripts.js');
+require('./drag-drop.js');
+require('./collection-settings.js');
