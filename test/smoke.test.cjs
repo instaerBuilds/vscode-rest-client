@@ -64,3 +64,22 @@ test('built extension exports activation function with VS Code API stub', () => 
     Module._load = original;
   }
 });
+
+test('cookie store initializes and persists a cookie using the public file-store API', async () => {
+  const os = require('node:os');
+  const { CacheFileStore } = require('../src/core/cache-file-store');
+  const { CookieStore } = require('../src/core/cookie-store');
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'vrc-cookie-test-'));
+  const original = CacheFileStore.getCookiesFilePath;
+  try {
+    CacheFileStore.getCookiesFilePath = () => path.join(directory, 'cookies.json');
+    CookieStore.initialize();
+    await CookieStore.SetCookieHeader('https://example.com', 'session', 'fixture');
+    await CookieStore.reloadSidebar();
+    const cookies = await CookieStore.getCookieJar().getCookies('https://example.com');
+    assert.ok(cookies.some(cookie => cookie.key === 'session' && cookie.value === 'fixture'));
+  } finally {
+    CacheFileStore.getCookiesFilePath = original;
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
+});

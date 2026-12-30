@@ -13,7 +13,7 @@ Object.defineProperty(exports, '__esModule', {
   value: true
 });
 exports.CookieStore = undefined;
-const r = require('tough-cookie-file-store').T;
+const r = require('tough-cookie-file-store').FileCookieStore;
 const a = __importDefault(require('tough-cookie'));
 const s = require('./cache-file-store.js');
 exports.CookieStore = class {
